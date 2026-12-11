@@ -118,10 +118,10 @@ Phần này để trả lời câu *"Kể một vấn đề khó bạn từng gi
 
 | # | Bài toán | Kiến thức sẽ bị hỏi |
 |---|----------|---------------------|
-| 52 | `if-else` 500 dòng tính phí ship cho 5 hãng vận chuyển | Strategy pattern, Open/Closed, inject `List`/`Map` các strategy trong Spring |
-| 53 | Interface hay abstract class? Kế thừa hay composition? | OOP qua ví dụ thật, sealed interface (Java 21), khi nào kế thừa gây hại |
-| 54 | Service 3.000 dòng mà không ai dám sửa | SOLID (SRP, DIP), cách tách service an toàn, layered vs hexagonal |
-| 55 | Design pattern có sẵn ngay trong Spring | Factory, Builder, Template Method (`JdbcTemplate`), Proxy, Observer (`ApplicationEvent`) |
+| ✅ 52 | [Hàm `if-else` 500 dòng tính phí ship cho 5 hãng vận chuyển](sources/docs/08-design-security/52-if-else-500-dong-tinh-phi-ship.md) | Strategy pattern, Open/Closed, inject `List`/`Map` các strategy trong Spring |
+| ✅ 53 | [Sửa class cha một dòng, khách nhận 9 tin OTP: interface, abstract class hay composition?](sources/docs/08-design-security/53-ke-thua-hay-composition.md) | OOP qua ví dụ thật, sealed interface (Java 21), khi nào kế thừa gây hại |
+| ✅ 54 | [Service 3.000 dòng mà không ai dám sửa](sources/docs/08-design-security/54-service-3000-dong-solid.md) | SOLID (SRP, DIP), cách tách service an toàn, layered vs hexagonal |
+| ✅ 55 | [PR tự viết tay 4 design pattern mà Spring đã có sẵn](sources/docs/08-design-security/55-design-pattern-co-san-trong-spring.md) | Factory, Builder, Template Method (`JdbcTemplate`), Proxy, Observer (`ApplicationEvent`) |
 | 56 | Báo cáo pentest chỉ ra SQL injection, XSS, CSRF | Cách mỗi lỗi xảy ra trong code Spring, cách sửa, OWASP Top 10 |
 | 57 | User A xem được đơn của user B chỉ bằng cách đổi ID trên URL | IDOR, phân quyền theo dữ liệu, `@PreAuthorize`, kiểm tra quyền sở hữu |
 | 58 | Mật khẩu, API key, secret bị lộ qua log hoặc Git | BCrypt/Argon2, che dữ liệu nhạy cảm khi log, quản lý secret (biến môi trường, Vault), đổi key |
