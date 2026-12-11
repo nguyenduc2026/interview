@@ -17,7 +17,7 @@ Danh sách bài xem ở [overview.md](overview.md). File này chỉ quản lý *
 | 1 | 34, 35, 36 | Transaction giữa 2 service, export 1 triệu dòng, import 1 triệu dòng | Bài toán thực tế bạn quan tâm nhất. Đồng thời **thử format Phần 7** (bảng so sánh + STAR), format này chưa có bài mẫu | ✔️ Đã duyệt |
 | 2 | 09, 10, 11, 12 | JPA N+1, LazyInitializationException, bean giữ state, circular dependency | Nhóm Spring/JPA hay hỏi nhất, liền mạch với bài 08 | ✔️ Đã duyệt |
 | 3 | 17, 18, 19, 20 | Index, bán vượt tồn kho, deadlock, phân trang | Database là chỗ dễ ghi điểm | ✅ Đã viết, chờ review |
-| 4 | 21, 50, 51, 63 | Migration, viết SQL trực tiếp (2 bài), HikariCP cạn kết nối | Database (2): viết SQL tại chỗ và lỗi kết nối hay gặp ở production | ⬜ |
+| 4 | 21, 50, 51, 63 | Migration, viết SQL trực tiếp (2 bài), HikariCP cạn kết nối | Database (2): viết SQL tại chỗ và lỗi kết nối hay gặp ở production | ✅ Đã viết, chờ review |
 | 5 | 52, 53, 54, 55 | Strategy thay `if-else`, interface vs abstract class, SOLID, pattern trong Spring | Thiết kế code: gần như buổi phỏng vấn nào cũng hỏi | ⬜ |
 | 6 | 37, 38, 39, 40 | Job chạy trùng, Kafka trùng message, retry webhook, dữ liệu lệch giữa 2 service | Thực tế: độ tin cậy hệ thống phân tán | ⬜ |
 | 7 | 22, 23, 24, 25 | Idempotency, thiết kế REST, rate limit, circuit breaker | API, nối tiếp đợt 6 | ⬜ |

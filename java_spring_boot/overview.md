@@ -60,9 +60,9 @@ Mỗi bài dài khoảng 5–10 phút đọc.
 | ✅ 18 | [Flash sale 100 sản phẩm mà bán ra 137 đơn](sources/docs/03-database/18-flash-sale-ban-vuot-ton-kho.md) | Isolation level, optimistic lock (`@Version`), `SELECT … FOR UPDATE` |
 | ✅ 19 | [Log báo deadlock lúc 2 giờ sáng](sources/docs/03-database/19-deadlock-luc-2-gio-sang.md) | Deadlock xảy ra thế nào, cách đọc log, cách tránh |
 | ✅ 20 | [Mở trang 10.000 của danh sách thì mất 2 giây](sources/docs/03-database/20-phan-trang-trang-10000-cham.md) | Offset pagination vs keyset/cursor pagination |
-| 21 | Thêm cột vào bảng lớn mà không phải dừng hệ thống | Flyway/Liquibase, chiến lược expand-contract |
-| 50 | Viết SQL trực tiếp: top 3 sản phẩm bán chạy mỗi tháng | `GROUP BY`/`HAVING`, CTE, window function (`ROW_NUMBER`, `RANK`, `DENSE_RANK`) |
-| 51 | Viết SQL trực tiếp: tìm dữ liệu trùng, khách hàng chưa từng mua hàng | Các loại JOIN, `NOT EXISTS` vs `NOT IN` (bẫy `NULL`), self join |
+| ✅ 21 | [Một migration đổi tên cột làm cả hệ thống đứng 4 phút](sources/docs/03-database/21-migration-khong-dung-he-thong.md) | Flyway/Liquibase, chiến lược expand-contract |
+| ✅ 50 | [Viết SQL tại chỗ: top 3 sản phẩm bán chạy mỗi tháng](sources/docs/03-database/50-sql-top-3-san-pham-moi-thang.md) | `GROUP BY`/`HAVING`, CTE, window function (`ROW_NUMBER`, `RANK`, `DENSE_RANK`) |
+| ✅ 51 | [Viết SQL tại chỗ: khách chưa từng mua hàng và email bị trùng](sources/docs/03-database/51-sql-khach-chua-mua-va-du-lieu-trung.md) | Các loại JOIN, `NOT EXISTS` vs `NOT IN` (bẫy `NULL`), self join |
 
 ### Phần 4: Thiết kế API
 
@@ -134,7 +134,7 @@ Phần này để trả lời câu *"Kể một vấn đề khó bạn từng gi
 | 60 | Test pass ở local nhưng fail trên CI, test dùng H2 chạy khác PostgreSQL | Testcontainers, test flaky, dữ liệu test độc lập |
 | 61 | Docker image 800MB, app khởi động rất chậm | Multi-stage Dockerfile, layered jar, cấu hình JVM trong container |
 | 62 | Mỗi lần deploy là rớt vài request | Graceful shutdown, readiness/liveness probe, rolling update |
-| 63 | Tải tăng thì API treo: `Connection is not available, request timed out after 30000ms` | HikariCP pool cạn kết nối, transaction dài, gọi API ngoài trong transaction, chọn pool size |
+| ✅ 63 | [Tải tăng thì API treo: `Connection is not available, request timed out after 30000ms`](sources/docs/09-testing-ops/63-hikaricp-can-ket-noi.md) | HikariCP pool cạn kết nối, transaction dài, gọi API ngoài trong transaction, chọn pool size |
 | 64 | Có lỗi ở production nhưng không biết request nào gây ra | Structured logging, correlation ID (MDC), Micrometer Tracing |
 
 > Các series riêng, viết sau khi xong series này:
