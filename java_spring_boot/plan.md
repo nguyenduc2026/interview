@@ -1,0 +1,41 @@
+# Kế hoạch viết series Java Spring Boot
+
+Danh sách bài xem ở [overview.md](overview.md). File này chỉ quản lý **thứ tự viết** và **trạng thái review**.
+
+## Cách làm
+
+- Viết theo **đợt**, mỗi đợt 3–5 bài cùng chủ đề để review một lần cho liền mạch.
+- Xong một đợt thì **dừng lại**, chờ review. Chưa duyệt thì không sang đợt sau.
+- Phản hồi khi review mà áp dụng được cho mọi bài (văn phong, độ dài, format) thì ghi vào mục "Phản hồi review đã chốt" trong skill `interview-blog`, để các bài sau tự áp dụng. Phản hồi riêng cho một bài thì chỉ sửa bài đó.
+- Thứ tự ưu tiên: câu hay bị hỏi nhất và bài toán thực tế lên trước, phần dễ tự học (Java Core, behavioral) để sau.
+
+## Các đợt
+
+| Đợt | Bài | Chủ đề | Vì sao xếp ở đây | Trạng thái |
+|-----|-----|--------|------------------|------------|
+| 0 | 08 | `@Transactional` không rollback | Bài mẫu để chốt văn phong | ✅ Đã viết, chờ review |
+| 1 | 34, 35, 36 | Transaction giữa 2 service, export 1 triệu dòng, import 1 triệu dòng | Bài toán thực tế bạn quan tâm nhất. Đồng thời **thử format Phần 7** (bảng so sánh + STAR), format này chưa có bài mẫu | ✅ Đã viết, chờ review |
+| 2 | 09, 10, 11, 12 | JPA N+1, LazyInitializationException, bean giữ state, circular dependency | Nhóm Spring/JPA hay hỏi nhất, liền mạch với bài 08 | ⬜ |
+| 3 | 17, 18, 19, 20 | Index, bán vượt tồn kho, deadlock, phân trang | Database là chỗ dễ ghi điểm | ⬜ |
+| 4 | 21, 50, 51, 63 | Migration, viết SQL trực tiếp (2 bài), HikariCP cạn kết nối | Database (2): viết SQL tại chỗ và lỗi kết nối hay gặp ở production | ⬜ |
+| 5 | 52, 53, 54, 55 | Strategy thay `if-else`, interface vs abstract class, SOLID, pattern trong Spring | Thiết kế code: gần như buổi phỏng vấn nào cũng hỏi | ⬜ |
+| 6 | 37, 38, 39, 40 | Job chạy trùng, Kafka trùng message, retry webhook, dữ liệu lệch giữa 2 service | Thực tế: độ tin cậy hệ thống phân tán | ⬜ |
+| 7 | 22, 23, 24, 25 | Idempotency, thiết kế REST, rate limit, circuit breaker | API, nối tiếp đợt 6 | ⬜ |
+| 8 | 13, 14, 15, 16 | JWT + Security, Filter/Interceptor/AOP, xử lý lỗi, auto-config | Hoàn thành phần Spring | ⬜ |
+| 9 | 56, 57, 58 | SQL injection/XSS/CSRF, IDOR, lộ secret | Bảo mật, nối tiếp Spring Security ở đợt 8 | ⬜ |
+| 10 | 59, 60, 61, 62 | Viết test, Testcontainers, Dockerfile, graceful shutdown | Testing và deploy | ⬜ |
+| 11 | 41, 42, 43, 44, 45 | Cache lệch, dashboard chậm, full-text search, upload file lớn, gửi email hàng loạt | Thực tế: hiệu năng và dữ liệu lớn | ⬜ |
+| 12 | 26, 27, 28, 29, 30 | Cache, message queue + Kafka vs RabbitMQ, URL shortener, hệ thống thông báo, microservices | System design. Lúc này đã có đủ nền từ các đợt trước | ⬜ |
+| 13 | 01, 02, 03, 04 | HashMap, race condition, ConcurrentModification, OOM | Java Core (1) | ⬜ |
+| 14 | 05, 06, 07 | CompletableFuture + Virtual Threads, Optional, Java hiện đại | Java Core (2) | ⬜ |
+| 15 | 46, 47, 48, 49, 64 | Timezone, tiền lệch, migrate dữ liệu, debug production, correlation ID | Thực tế: những bài còn lại, nhóm vận hành và debug | ⬜ |
+| 16 | 31, 32, 33 | Kể dự án, bug khó nhất, deal lương | Viết sau cùng để lấy ví dụ từ toàn bộ series | ⬜ |
+
+**Series riêng (lên kế hoạch sau khi xong series này):** Laravel, React, DSA.
+
+Ký hiệu trạng thái: ⬜ chưa viết · ✍️ đang viết · ✅ đã viết, chờ review · ✔️ đã duyệt
+
+## Ước lượng
+
+- Mỗi bài khoảng 5–8k token output, mỗi đợt khoảng 20–40k.
+- Một session có thể viết 2–3 đợt nếu review nhanh.

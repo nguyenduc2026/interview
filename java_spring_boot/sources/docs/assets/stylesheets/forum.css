@@ -1,0 +1,641 @@
+/* =========================================================
+   Giao diện kiểu diễn đàn hỏi đáp cho MkDocs Material
+   ========================================================= */
+
+/* ---------- Bảng màu ---------- */
+:root {
+  --forum-bg: #f1f2f4;
+  --forum-card: #ffffff;
+  --forum-soft: #f8f9fa;
+  --forum-border: #dfe2e6;
+  --forum-muted: #6a737d;
+  --forum-hot: #e8590c;
+  --forum-ok: #2f9e44;
+  --forum-ok-bg: #ebfbee;
+  --forum-q-bg: #f3f0ff;
+  --forum-q-fg: #5f3dc4;
+  --forum-tag-bg: #e7f0fb;
+  --forum-tag-fg: #24589c;
+  --forum-note-bg: #fff9db;
+  --forum-note-border: #ffe066;
+
+  --md-primary-fg-color: #1f2a44;
+  --md-primary-fg-color--light: #2f3d5e;
+  --md-primary-fg-color--dark: #141c2e;
+  --md-accent-fg-color: #e8590c;
+}
+
+[data-md-color-scheme="default"] {
+  --md-default-bg-color: var(--forum-bg);
+  --md-typeset-a-color: #2563c9;
+}
+
+[data-md-color-scheme="slate"] {
+  --forum-bg: #14161b;
+  --forum-card: #1d2027;
+  --forum-soft: #23262e;
+  --forum-border: #30343e;
+  --forum-muted: #9aa3ad;
+  --forum-ok-bg: rgba(47, 158, 68, 0.13);
+  --forum-q-bg: rgba(132, 94, 247, 0.15);
+  --forum-q-fg: #b197fc;
+  --forum-tag-bg: rgba(37, 99, 201, 0.2);
+  --forum-tag-fg: #8db8f5;
+  --forum-note-bg: rgba(250, 176, 5, 0.08);
+  --forum-note-border: rgba(250, 176, 5, 0.35);
+
+  --md-default-bg-color: var(--forum-bg);
+  --md-primary-fg-color: #1d2027;
+  --md-typeset-a-color: #6ea8fe;
+}
+
+/* ---------- Khung trang: nội dung là một "card" ---------- */
+.md-grid {
+  max-width: 68rem;
+}
+
+.md-main__inner {
+  margin-top: 1rem;
+}
+
+.md-content__inner {
+  background: var(--forum-card);
+  border: 1px solid var(--forum-border);
+  border-radius: 12px;
+  padding: 1.2rem 1.6rem 2rem;
+}
+
+.md-content__inner::before {
+  display: none;
+}
+
+@media screen and (max-width: 44.984375em) {
+  .md-content__inner {
+    margin: 0 0 1rem;
+    border-radius: 0;
+    border-inline: none;
+    padding: 1rem 0.9rem 1.6rem;
+  }
+}
+
+/* Sidebar trái và phải thành các "widget" (chỉ trên màn hình rộng) */
+@media screen and (min-width: 76.25em) {
+  .md-sidebar__inner {
+    background: var(--forum-card);
+    border: 1px solid var(--forum-border);
+    border-radius: 12px;
+    padding: 0.4rem 0;
+  }
+
+  .md-sidebar .md-nav__title {
+    background: transparent;
+    box-shadow: none;
+    color: var(--forum-muted);
+    font-size: 0.62rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+}
+
+.md-nav__link--active,
+.md-nav__item .md-nav__link--active {
+  color: var(--forum-hot);
+  font-weight: 600;
+}
+
+.md-nav--primary .md-nav__item--active:not(.md-nav__item--nested) > .md-nav__link {
+  color: var(--forum-hot);
+}
+
+/* Menu dạng accordion: nhóm (Phần 2, Phần 7...) in đậm, mũi tên xoay khi mở */
+.md-nav--primary .md-nav__item--nested > .md-nav__link {
+  font-weight: 600;
+}
+
+.md-nav--primary .md-nav__item--nested > .md-nav__link .md-nav__icon {
+  transition: transform 0.2s;
+}
+
+/* Điện thoại / tablet: Material mặc định mở menu con thành một màn hình mới.
+   Đổi thành xổ xuống ngay tại chỗ (accordion). */
+@media screen and (max-width: 76.234375em) {
+  .md-nav--primary .md-nav__item--nested > .md-nav {
+    position: static;
+    display: none;
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .md-nav--primary .md-nav__item--nested > .md-nav__toggle:checked ~ .md-nav {
+    display: block;
+  }
+
+  /* Ẩn dòng tiêu đề "quay lại" của menu con, accordion không cần */
+  .md-nav--primary .md-nav__item--nested > .md-nav > .md-nav__title {
+    display: none;
+  }
+
+  .md-nav--primary .md-nav__item--nested > .md-nav > .md-nav__list {
+    padding-left: 0.8rem;
+  }
+
+  .md-nav--primary .md-nav__item--nested > .md-nav__toggle:checked + .md-nav__link .md-nav__icon {
+    transform: rotate(90deg);
+  }
+}
+
+/* ---------- Chữ ---------- */
+.md-typeset {
+  font-size: 0.78rem;
+  line-height: 1.7;
+}
+
+.md-typeset h1 {
+  font-weight: 700;
+  color: var(--md-default-fg-color);
+}
+
+.md-typeset code {
+  border-radius: 4px;
+}
+
+.md-typeset pre > code {
+  border-radius: 8px;
+}
+
+/* Bảng */
+.md-typeset table:not([class]) {
+  border: 1px solid var(--forum-border);
+  border-radius: 8px;
+  box-shadow: none;
+  font-size: 0.7rem;
+  overflow: hidden;
+}
+
+.md-typeset table:not([class]) th {
+  background: var(--forum-soft);
+  font-weight: 600;
+}
+
+/* Tag kiểu chip */
+.md-typeset .md-tag,
+.feed-tags .tag {
+  display: inline-block;
+  background: var(--forum-tag-bg);
+  color: var(--forum-tag-fg);
+  border-radius: 4px;
+  font-size: 0.62rem;
+  font-weight: 500;
+  padding: 0.15em 0.6em;
+  margin: 0 0.3em 0.3em 0;
+}
+
+.md-typeset .md-tag:hover {
+  background: var(--md-typeset-a-color);
+  color: #fff;
+}
+
+/* ---------- Cột "độ hot" (dùng chung cho bài viết và feed) ---------- */
+.rail {
+  flex: 0 0 3.6rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  padding-top: 0.3rem;
+  color: var(--forum-muted);
+  font-size: 0.58rem;
+  text-align: center;
+}
+
+.rail .freq {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--forum-hot);
+}
+
+.rail .freq::before {
+  content: "▲";
+  display: block;
+  font-size: 0.65rem;
+  margin-bottom: 0.2rem;
+}
+
+.rail .level {
+  margin-top: 0.5rem;
+  padding: 0.05rem 0.45rem;
+  border: 1px solid var(--forum-border);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* ---------- Đầu bài viết ---------- */
+.post-head {
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+  padding-bottom: 0.4rem;
+}
+
+.post-head-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.md-typeset .post-head h1 {
+  margin: 0 0 0.6rem;
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
+
+.md-typeset .post-head blockquote {
+  border-left: none;
+  background: var(--forum-soft);
+  border-radius: 8px;
+  padding: 0.5rem 0.9rem;
+  margin: 0.6rem 0 0;
+  color: var(--forum-muted);
+  font-size: 0.7rem;
+}
+
+.md-typeset .post-head blockquote p {
+  margin: 0.3rem 0;
+}
+
+/* ---------- Các mục của bài ---------- */
+.md-typeset .post-sec {
+  margin-top: 2rem;
+}
+
+.md-typeset .post-sec > h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 0.8rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--forum-border);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.md-typeset .post-sec > h2::before {
+  content: var(--sec-icon, "•");
+  flex: 0 0 auto;
+  display: inline-grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 8px;
+  background: var(--sec-tint, var(--forum-soft));
+  font-size: 0.85rem;
+}
+
+.sec-context  { --sec-icon: "❓"; --sec-tint: #fff4e6; }
+.sec-why      { --sec-icon: "🔍"; --sec-tint: #e7f5ff; }
+.sec-fix      { --sec-icon: "🛠️"; --sec-tint: #f4fce3; }
+.sec-code     { --sec-icon: "✅"; --sec-tint: #ebfbee; }
+.sec-star     { --sec-icon: "⭐"; --sec-tint: #fff9db; }
+.sec-answer   { --sec-icon: "💬"; --sec-tint: #f3f0ff; }
+.sec-followup { --sec-icon: "🧵"; --sec-tint: #fff0f6; }
+.sec-recap    { --sec-icon: "📌"; --sec-tint: #fff9db; }
+
+[data-md-color-scheme="slate"] .post-sec {
+  --sec-tint: var(--forum-soft);
+}
+
+/* Mục 1 "Bối cảnh": hiển thị như một bài hỏi */
+.md-typeset .sec-context {
+  background: var(--forum-soft);
+  border: 1px solid var(--forum-border);
+  border-left: 4px solid var(--forum-hot);
+  border-radius: 10px;
+  padding: 0.9rem 1.1rem 0.4rem;
+}
+
+.md-typeset .sec-context > h2 {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+/* Blockquote trong thân bài: dạng ghi chú */
+.md-typeset .post-sec blockquote {
+  border-left: 3px solid var(--md-typeset-a-color);
+  background: var(--forum-soft);
+  border-radius: 0 8px 8px 0;
+  padding: 0.4rem 0.9rem;
+  color: var(--md-default-fg-color--light);
+}
+
+/* Mục "Ghi nhớ nhanh": giấy note */
+.md-typeset .sec-recap {
+  background: var(--forum-note-bg);
+  border: 1px solid var(--forum-note-border);
+  border-radius: 12px;
+  padding: 0.9rem 1.2rem 0.6rem;
+}
+
+.md-typeset .sec-recap > h2 {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+/* Mục STAR: timeline 4 bước */
+.md-typeset .sec-star ul {
+  list-style: none;
+  margin-left: 0;
+  padding-left: 0;
+  position: relative;
+}
+
+.md-typeset .sec-star ul::before {
+  content: "";
+  position: absolute;
+  left: 0.85rem;
+  top: 0.8rem;
+  bottom: 0.8rem;
+  border-left: 2px dashed var(--forum-border);
+}
+
+.md-typeset .sec-star ul > li {
+  position: relative;
+  margin: 0 0 0.6rem;
+  padding: 0.55rem 0.9rem 0.55rem 2.6rem;
+  background: var(--forum-soft);
+  border-radius: 10px;
+}
+
+.md-typeset .sec-star ul > li::before {
+  position: absolute;
+  left: 0.3rem;
+  top: 0.55rem;
+  width: 1.15rem;
+  height: 1.15rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--forum-hot);
+  color: #fff;
+  font-size: 0.6rem;
+  font-weight: 700;
+}
+
+.md-typeset .sec-star ul > li:nth-child(1)::before { content: "S"; }
+.md-typeset .sec-star ul > li:nth-child(2)::before { content: "T"; }
+.md-typeset .sec-star ul > li:nth-child(3)::before { content: "A"; }
+.md-typeset .sec-star ul > li:nth-child(4)::before { content: "R"; }
+
+/* ---------- Thread hỏi đáp (mục 5 và 6) ---------- */
+.md-typeset .thread {
+  margin: 0.9rem 0 1.3rem;
+}
+
+.md-typeset .thread-q,
+.md-typeset .thread-a {
+  border: 1px solid var(--forum-border);
+  border-radius: 10px;
+  padding: 0.6rem 1rem;
+}
+
+.md-typeset .thread-q {
+  background: var(--forum-q-bg);
+  border-color: transparent;
+}
+
+.md-typeset .thread-q p {
+  margin: 0;
+  font-weight: 600;
+}
+
+.md-typeset .thread-a {
+  position: relative;
+  margin: 0.5rem 0 0 1.6rem;
+  background: var(--forum-card);
+}
+
+.md-typeset .thread-a::before {
+  content: "";
+  position: absolute;
+  left: -1.1rem;
+  top: -0.55rem;
+  height: 1.6rem;
+  width: 0.9rem;
+  border-left: 2px solid var(--forum-border);
+  border-bottom: 2px solid var(--forum-border);
+  border-bottom-left-radius: 8px;
+}
+
+.md-typeset .thread-a > p:last-child {
+  margin-bottom: 0.2rem;
+}
+
+.md-typeset .thread .who {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.25rem;
+  color: var(--forum-muted);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.md-typeset .thread-q .who {
+  color: var(--forum-q-fg);
+}
+
+.md-typeset .thread .avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 50%;
+  background: var(--forum-card);
+  font-size: 0.75rem;
+}
+
+/* Câu trả lời mẫu: kiểu "câu trả lời được chấp nhận" */
+.md-typeset .thread.accepted .thread-a {
+  border: 2px solid var(--forum-ok);
+  background: var(--forum-ok-bg);
+}
+
+.md-typeset .thread.accepted .thread-a .who::after {
+  content: "✓ Câu trả lời mẫu";
+  margin-left: auto;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: var(--forum-ok);
+  color: #fff;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* ---------- Trang chủ: feed ---------- */
+.md-content__inner:has(.feed) {
+  background: transparent;
+  border: none;
+  padding-inline: 0;
+}
+
+.feed-hero {
+  padding: 0.6rem 0 0.2rem;
+}
+
+.md-typeset .feed-hero h1 {
+  margin: 0;
+  font-size: 1.7rem;
+  line-height: 1.25;
+}
+
+.md-typeset .feed-hero p {
+  margin: 0.5rem 0 0;
+  color: var(--forum-muted);
+  max-width: 40rem;
+}
+
+.feed-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.4rem;
+  margin-top: 1rem;
+  color: var(--forum-muted);
+  font-size: 0.7rem;
+}
+
+.feed-stats b {
+  color: var(--md-default-fg-color);
+  font-size: 0.95rem;
+}
+
+.feed-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 1.1rem 0 0.9rem;
+}
+
+.feed-filters .chip {
+  border: 1px solid var(--forum-border);
+  background: var(--forum-card);
+  color: var(--md-default-fg-color);
+  border-radius: 999px;
+  padding: 0.3rem 0.85rem;
+  font: inherit;
+  font-size: 0.65rem;
+  cursor: pointer;
+}
+
+.feed-filters .chip:hover {
+  border-color: var(--md-typeset-a-color);
+}
+
+.feed-filters .chip.is-active {
+  background: var(--forum-hot);
+  border-color: transparent;
+  color: #fff;
+}
+
+.md-typeset a.feed-card {
+  display: flex;
+  gap: 0.9rem;
+  margin-bottom: 0.7rem;
+  padding: 0.9rem 1rem;
+  background: var(--forum-card);
+  border: 1px solid var(--forum-border);
+  border-radius: 12px;
+  color: inherit;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.md-typeset a.feed-card:hover {
+  border-color: var(--md-typeset-a-color);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.md-typeset a.feed-card[hidden] {
+  display: none;
+}
+
+.feed-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.feed-meta {
+  color: var(--forum-muted);
+  font-size: 0.62rem;
+}
+
+.feed-meta .part {
+  color: var(--md-typeset-a-color);
+  font-weight: 600;
+}
+
+.feed-title {
+  margin: 0.2rem 0 0.3rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--md-default-fg-color);
+}
+
+.md-typeset a.feed-card:hover .feed-title {
+  color: var(--md-typeset-a-color);
+}
+
+.feed-desc {
+  margin: 0 0 0.5rem !important;
+  color: var(--forum-muted);
+  font-size: 0.72rem;
+  line-height: 1.55;
+}
+
+/* ---------- Điện thoại ---------- */
+@media screen and (max-width: 44.984375em) {
+  .md-content__inner:has(.feed) {
+    padding-inline: 0.8rem;
+  }
+
+  .md-typeset .feed-hero h1 {
+    font-size: 1.35rem;
+  }
+
+  .rail {
+    flex-basis: 2.2rem;
+  }
+
+  .rail .freq {
+    font-size: 1rem;
+  }
+
+  .md-typeset a.feed-card {
+    gap: 0.5rem;
+    padding: 0.8rem 0.8rem 0.8rem 0.4rem;
+  }
+
+  .post-head {
+    gap: 0.5rem;
+  }
+
+  .md-typeset .post-head h1 {
+    font-size: 1.25rem;
+  }
+
+  .md-typeset .thread-a {
+    margin-left: 0.7rem;
+  }
+
+  .md-typeset .thread-a::before {
+    display: none;
+  }
+
+  .md-typeset .sec-context,
+  .md-typeset .sec-recap {
+    padding-inline: 0.8rem;
+  }
+}

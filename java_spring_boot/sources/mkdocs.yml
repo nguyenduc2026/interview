@@ -1,0 +1,76 @@
+site_name: Backend Interview Notes
+site_description: Ôn phỏng vấn Backend Java Spring Boot qua bài toán thực tế
+site_url: https://nguyenduc2026.github.io/interview/
+repo_url: https://github.com/nguyenduc2026/interview
+repo_name: nguyenduc2026/interview
+edit_uri: edit/main/java_spring_boot/sources/docs/
+
+theme:
+  name: material
+  language: vi
+  font:
+    text: Inter
+    code: JetBrains Mono
+  icon:
+    logo: material/forum-outline
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Chuyển sang chế độ tối
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Chuyển sang chế độ sáng
+  features:
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - toc.follow
+
+extra_css:
+  - assets/stylesheets/forum.css
+extra_javascript:
+  - assets/javascripts/feed.js
+
+hooks:
+  - hooks/forum.py
+
+plugins:
+  - search
+  - tags
+
+markdown_extensions:
+  - tables
+  - toc:
+      permalink: true
+  - admonition
+  - attr_list
+  - md_in_html
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+
+extra:
+  planned_posts: 64
+  # Menu tự sinh theo thư mục trong docs/. Hook đổi tên thư mục thành tên phần theo bảng này.
+  parts:
+    01-java-core: "Phần 1: Java Core"
+    02-spring-boot: "Phần 2: Spring Boot"
+    03-database: "Phần 3: Database"
+    04-api: "Phần 4: Thiết kế API"
+    05-system-design: "Phần 5: System Design"
+    06-behavioral: "Phần 6: Phỏng vấn hành vi"
+    07-real-world: "Phần 7: Bài toán thực tế"
+    08-design-security: "Phần 8: Thiết kế code và bảo mật"
+    09-testing-ops: "Phần 9: Testing và vận hành"
