@@ -43,7 +43,7 @@ Mỗi bài dài khoảng 5–10 phút đọc.
 | # | Bài toán | Kiến thức sẽ bị hỏi |
 |---|----------|---------------------|
 | ✅ 08 | [Có `@Transactional` mà lỗi vẫn không rollback](sources/docs/02-spring-boot/08-transactional-khong-rollback.md) | Proxy, self-invocation, checked exception, propagation |
-| 09 | Trang danh sách đơn hàng chạy 301 câu query | Hibernate N+1, `JOIN FETCH`, `@EntityGraph`, batch size |
+| ✅ 09 | [Trang danh sách đơn hàng chạy 301 câu query](sources/docs/02-spring-boot/09-danh-sach-don-hang-301-query.md) | Hibernate N+1, `JOIN FETCH`, `@EntityGraph`, batch size |
 | 10 | `LazyInitializationException` khi trả entity ra API | Lazy loading, Open Session in View, DTO projection |
 | 11 | User A nhìn thấy dữ liệu của user B | Bean singleton giữ state, bean scope, thread-safety |
 | 12 | App không khởi động được vì circular dependency | Constructor injection, IoC/DI, cách tách service |
