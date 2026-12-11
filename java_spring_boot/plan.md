@@ -35,6 +35,13 @@ Danh sách bài xem ở [overview.md](overview.md). File này chỉ quản lý *
 
 Ký hiệu trạng thái: ⬜ chưa viết · ✍️ đang viết · ✅ đã viết, chờ review · ✔️ đã duyệt
 
+## Cần kiểm chứng sau (chưa chạy thử code)
+
+Các đoạn code dưới đây viết theo tài liệu, chưa dựng project chạy thử. Khi có thời gian thì dựng project nhỏ kiểm tra, sai thì sửa bài.
+
+- [ ] **Bài 24** ([24-rate-limit-doi-tac-goi-don-dap.md](sources/docs/04-api/24-rate-limit-doi-tac-goi-don-dap.md), `SecurityConfig`): `addFilterAfter(rateLimitFilter, ApiKeyAuthenticationFilter.class)`, tức đặt một filter tự viết sau một filter tự viết khác. Cần xác nhận Spring Security 6 nhận được thứ tự của filter tự viết vừa thêm bằng `addFilterBefore`. Nếu không thì đổi sang đặt cả 2 tương đối với `AuthorizationFilter`.
+- [ ] **Bài 25** ([25-service-ngoai-treo-keo-sap-he-thong.md](sources/docs/04-api/25-service-ngoai-treo-keo-sap-he-thong.md), test cuối mục 4): cách dùng `wiremock-spring-boot`, gồm `@EnableWireMock(@ConfigureWireMock(name = ..., baseUrlProperties = ...))` và `@InjectWireMock("ahamove") WireMockServer`. Cần xác nhận tên annotation, thuộc tính và kiểu field đúng với version hiện tại của thư viện.
+
 ## Ước lượng
 
 - Mỗi bài khoảng 5–8k token output, mỗi đợt khoảng 20–40k.
