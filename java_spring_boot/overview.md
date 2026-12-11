@@ -100,10 +100,10 @@ Phần này để trả lời câu *"Kể một vấn đề khó bạn từng gi
 | ✅ 34 | [Transaction xuyên 2 service: Order tạo đơn, Payment trừ tiền, một bên lỗi thì xử lý sao?](sources/docs/07-real-world/34-transaction-giua-2-service.md) | Vì sao không dùng 2PC, Saga (choreography vs orchestration), bù trừ (compensation), Outbox pattern |
 | ✅ 35 | [Export Excel 1 triệu dòng mà server không chết vì OOM](sources/docs/07-real-world/35-export-excel-1-trieu-dong.md) | Đọc stream từ DB (`fetchSize`, `Stream<T>`), `SXSSFWorkbook`, CSV vs Excel, job async + link tải về |
 | ✅ 36 | [Import file 1 triệu dòng: nhanh, đúng, báo được dòng lỗi](sources/docs/07-real-world/36-import-1-trieu-dong.md) | JDBC batch insert, vì sao `IDENTITY` làm hỏng batching, `COPY` của PostgreSQL, xử lý theo chunk, Spring Batch, file báo lỗi |
-| 37 | Deploy 3 instance thì job `@Scheduled` chạy 3 lần | ShedLock, distributed lock bằng Redis/DB, job idempotent |
-| 38 | Message Kafka bị xử lý trùng hoặc sai thứ tự | At-least-once, idempotent consumer, partition key, dead letter topic |
-| 39 | Gọi webhook đối tác thất bại liên tục | Retry với exponential backoff + jitter, bảng retry, DLQ, giám sát |
-| 40 | Dữ liệu giữa 2 service bị lệch nhau | Eventual consistency, job đối soát (reconciliation), sửa dữ liệu an toàn |
+| ✅ 37 | [Scale lên 3 instance, job `@Scheduled` chạy 3 lần và cộng tiền hoa hồng gấp 3](sources/docs/07-real-world/37-scheduled-chay-trung-nhieu-instance.md) | ShedLock, distributed lock bằng Redis/DB, job idempotent |
+| ✅ 38 | [Kafka rebalance xong, kho bị trừ 2 lần và đơn đã giao quay về "Đang giao"](sources/docs/07-real-world/38-kafka-xu-ly-trung-sai-thu-tu.md) | At-least-once, idempotent consumer, partition key, dead letter topic |
+| ✅ 39 | [Đối tác sập 2 tiếng, 4.000 webhook gửi đi mất trắng](sources/docs/07-real-world/39-retry-webhook-doi-tac.md) | Retry với exponential backoff + jitter, bảng retry, DLQ, giám sát |
+| ✅ 40 | [Cuối tháng kế toán báo lệch 47 triệu giữa đơn hàng và thanh toán](sources/docs/07-real-world/40-doi-soat-du-lieu-lech-giua-2-service.md) | Eventual consistency, job đối soát (reconciliation), sửa dữ liệu an toàn |
 | 41 | Cập nhật DB xong nhưng cache vẫn trả dữ liệu cũ | Cache invalidation, thứ tự update DB/xóa cache, delayed double delete, TTL |
 | 42 | Trang báo cáo/dashboard chạy chậm, kéo chậm cả DB chính | Read replica, bảng tổng hợp sẵn, materialized view, chạy lúc thấp điểm |
 | 43 | Tìm kiếm `LIKE '%abc%'` chậm trên bảng lớn | Full-text search của PostgreSQL, `pg_trgm`, khi nào cần Elasticsearch |

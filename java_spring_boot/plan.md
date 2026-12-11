@@ -18,8 +18,8 @@ Danh sách bài xem ở [overview.md](overview.md). File này chỉ quản lý *
 | 2 | 09, 10, 11, 12 | JPA N+1, LazyInitializationException, bean giữ state, circular dependency | Nhóm Spring/JPA hay hỏi nhất, liền mạch với bài 08 | ✔️ Đã duyệt |
 | 3 | 17, 18, 19, 20 | Index, bán vượt tồn kho, deadlock, phân trang | Database là chỗ dễ ghi điểm | ✔️ Đã duyệt |
 | 4 | 21, 50, 51, 63 | Migration, viết SQL trực tiếp (2 bài), HikariCP cạn kết nối | Database (2): viết SQL tại chỗ và lỗi kết nối hay gặp ở production | ✔️ Đã duyệt |
-| 5 | 52, 53, 54, 55 | Strategy thay `if-else`, interface vs abstract class, SOLID, pattern trong Spring | Thiết kế code: gần như buổi phỏng vấn nào cũng hỏi | ✅ Đã viết, chờ review |
-| 6 | 37, 38, 39, 40 | Job chạy trùng, Kafka trùng message, retry webhook, dữ liệu lệch giữa 2 service | Thực tế: độ tin cậy hệ thống phân tán | ⬜ |
+| 5 | 52, 53, 54, 55 | Strategy thay `if-else`, interface vs abstract class, SOLID, pattern trong Spring | Thiết kế code: gần như buổi phỏng vấn nào cũng hỏi | ✔️ Đã duyệt |
+| 6 | 37, 38, 39, 40 | Job chạy trùng, Kafka trùng message, retry webhook, dữ liệu lệch giữa 2 service | Thực tế: độ tin cậy hệ thống phân tán | ✅ Đã viết, chờ review |
 | 7 | 22, 23, 24, 25 | Idempotency, thiết kế REST, rate limit, circuit breaker | API, nối tiếp đợt 6 | ⬜ |
 | 8 | 13, 14, 15, 16 | JWT + Security, Filter/Interceptor/AOP, xử lý lỗi, auto-config | Hoàn thành phần Spring | ⬜ |
 | 9 | 56, 57, 58 | SQL injection/XSS/CSRF, IDOR, lộ secret | Bảo mật, nối tiếp Spring Security ở đợt 8 | ⬜ |
