@@ -84,19 +84,21 @@ def _render_feed(posts, planned: int) -> str:
     ]
 
     cards = []
-    for meta, f in posts:
+    for meta, f in posts:   # đã sắp xếp theo số bài tăng dần
         tags = "".join(f'<span class="tag">{html.escape(t)}</span>' for t in meta.get("tags", []))
         cards.append(
             f'<a class="feed-card" href="{f.url}" data-part="{html.escape(meta["part"])}">'
-            f'<div class="rail" title="Mức độ hay gặp khi phỏng vấn (1–5)">'
-            f'<span class="freq">{meta.get("frequency", "-")}</span><span class="freq-label">độ hot</span></div>'
-            f'<div class="feed-body">'
-            f'<div class="feed-meta"><span class="part">{html.escape(_part_short(meta["part"]))}</span>'
-            f' · Bài {meta["number"]:02d} · {meta.get("read_time", "?")} phút đọc'
-            f' · <span class="level">{html.escape(str(meta.get("level", "")))}</span></div>'
+            f'<div class="card-top">'
+            f'<span class="card-no">Bài {meta["number"]:02d}</span>'
+            f'<span class="part">{html.escape(_part_short(meta["part"]))}</span>'
+            f"</div>"
             f'<div class="feed-title">{_inline_code(meta["title"])}</div>'
             f'<p class="feed-desc">{_inline_code(meta.get("description", ""))}</p>'
             f'<div class="feed-tags">{tags}</div>'
+            f'<div class="card-foot">'
+            f'<span class="hot" title="Mức độ hay gặp khi phỏng vấn (1–5)">▲ {meta.get("frequency", "-")} độ hot</span>'
+            f'<span>{meta.get("read_time", "?")} phút đọc</span>'
+            f'<span class="level">{html.escape(str(meta.get("level", "")))}</span>'
             f"</div></a>"
         )
 
@@ -108,7 +110,7 @@ def _render_feed(posts, planned: int) -> str:
     return (
         f'<div class="feed">{stats}'
         f'<div class="feed-filters">{"".join(filters)}</div>'
-        f'{"".join(cards)}</div>'
+        f'<div class="feed-grid">{"".join(cards)}</div></div>'
     )
 
 

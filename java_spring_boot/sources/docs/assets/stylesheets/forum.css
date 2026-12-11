@@ -540,47 +540,64 @@
   color: #fff;
 }
 
+/* Lưới thẻ: tự chia số cột theo độ rộng màn hình */
+.feed-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 0.8rem;
+}
+
 .md-typeset a.feed-card {
   display: flex;
-  gap: 0.9rem;
-  margin-bottom: 0.7rem;
-  padding: 0.9rem 1rem;
+  flex-direction: column;
+  padding: 0.9rem 1rem 0.8rem;
   background: var(--forum-card);
   border: 1px solid var(--forum-border);
+  border-top: 3px solid var(--forum-hot);
   border-radius: 12px;
   color: inherit;
-  transition: border-color 0.15s, box-shadow 0.15s;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
 }
 
 .md-typeset a.feed-card:hover {
   border-color: var(--md-typeset-a-color);
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+  border-top-color: var(--forum-hot);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
 }
 
 .md-typeset a.feed-card[hidden] {
   display: none;
 }
 
-.feed-body {
-  flex: 1;
-  min-width: 0;
-}
-
-.feed-meta {
-  color: var(--forum-muted);
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
   font-size: 0.62rem;
 }
 
-.feed-meta .part {
+.card-no {
+  padding: 0.1rem 0.5rem;
+  border-radius: 6px;
+  background: var(--forum-soft);
+  color: var(--md-default-fg-color);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.card-top .part {
   color: var(--md-typeset-a-color);
   font-weight: 600;
+  text-align: right;
 }
 
 .feed-title {
-  margin: 0.2rem 0 0.3rem;
-  font-size: 0.95rem;
+  margin: 0.6rem 0 0.4rem;
+  font-size: 0.85rem;
   font-weight: 700;
-  line-height: 1.35;
+  line-height: 1.4;
   color: var(--md-default-fg-color);
 }
 
@@ -589,10 +606,35 @@
 }
 
 .feed-desc {
-  margin: 0 0 0.5rem !important;
+  flex: 1;   /* đẩy tag và chân thẻ xuống đáy để các thẻ cùng hàng thẳng nhau */
+  margin: 0 0 0.6rem !important;
   color: var(--forum-muted);
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   line-height: 1.55;
+}
+
+.card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.8rem;
+  margin-top: 0.3rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--forum-border);
+  color: var(--forum-muted);
+  font-size: 0.6rem;
+}
+
+.card-foot .hot {
+  color: var(--forum-hot);
+  font-weight: 700;
+}
+
+.card-foot .level {
+  margin-left: auto;
+  padding: 0.05rem 0.45rem;
+  border: 1px solid var(--forum-border);
+  border-radius: 999px;
 }
 
 /* ---------- Điện thoại ---------- */
@@ -613,9 +655,8 @@
     font-size: 1rem;
   }
 
-  .md-typeset a.feed-card {
-    gap: 0.5rem;
-    padding: 0.8rem 0.8rem 0.8rem 0.4rem;
+  .feed-grid {
+    grid-template-columns: 1fr;
   }
 
   .post-head {
