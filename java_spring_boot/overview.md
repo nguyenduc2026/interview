@@ -56,10 +56,10 @@ Mỗi bài dài khoảng 5–10 phút đọc.
 
 | # | Bài toán | Kiến thức sẽ bị hỏi |
 |---|----------|---------------------|
-| 17 | Query mất 8 giây trên bảng 5 triệu dòng | Index B-Tree, `EXPLAIN`, composite index, quy tắc leftmost prefix |
-| 18 | Flash sale bán vượt số hàng tồn kho | Isolation level, optimistic lock (`@Version`), `SELECT … FOR UPDATE` |
-| 19 | Log báo deadlock lúc 2 giờ sáng | Deadlock xảy ra thế nào, cách đọc log, cách tránh |
-| 20 | Mở trang 10.000 của danh sách thì rất chậm | Offset pagination vs keyset/cursor pagination |
+| ✅ 17 | [Query mất 8 giây trên bảng 5 triệu dòng](sources/docs/03-database/17-query-8-giay-bang-5-trieu-dong.md) | Index B-Tree, `EXPLAIN`, composite index, quy tắc leftmost prefix |
+| ✅ 18 | [Flash sale 100 sản phẩm mà bán ra 137 đơn](sources/docs/03-database/18-flash-sale-ban-vuot-ton-kho.md) | Isolation level, optimistic lock (`@Version`), `SELECT … FOR UPDATE` |
+| ✅ 19 | [Log báo deadlock lúc 2 giờ sáng](sources/docs/03-database/19-deadlock-luc-2-gio-sang.md) | Deadlock xảy ra thế nào, cách đọc log, cách tránh |
+| ✅ 20 | [Mở trang 10.000 của danh sách thì mất 2 giây](sources/docs/03-database/20-phan-trang-trang-10000-cham.md) | Offset pagination vs keyset/cursor pagination |
 | 21 | Thêm cột vào bảng lớn mà không phải dừng hệ thống | Flyway/Liquibase, chiến lược expand-contract |
 | 50 | Viết SQL trực tiếp: top 3 sản phẩm bán chạy mỗi tháng | `GROUP BY`/`HAVING`, CTE, window function (`ROW_NUMBER`, `RANK`, `DENSE_RANK`) |
 | 51 | Viết SQL trực tiếp: tìm dữ liệu trùng, khách hàng chưa từng mua hàng | Các loại JOIN, `NOT EXISTS` vs `NOT IN` (bẫy `NULL`), self join |
