@@ -68,10 +68,10 @@ Mỗi bài dài khoảng 5–10 phút đọc.
 
 | # | Bài toán | Kiến thức sẽ bị hỏi |
 |---|----------|---------------------|
-| 22 | User bấm "Thanh toán" 2 lần và bị trừ tiền 2 lần | Idempotency key, chống request trùng |
-| 23 | Thiết kế REST API cho module đơn hàng | Đặt tên resource, status code, versioning, phân trang |
-| 24 | Đối tác gọi API dồn dập làm sập server | Rate limiting: token bucket, Redis, Bucket4j |
-| 25 | Một service bên ngoài bị treo kéo sập cả hệ thống | Timeout, retry, circuit breaker (Resilience4j) |
+| ✅ 22 | [User bấm "Thanh toán" 2 lần và bị trừ tiền 2 lần](sources/docs/04-api/22-bam-thanh-toan-2-lan.md) | Idempotency key, chống request trùng |
+| ✅ 23 | [API đơn hàng trả 200 cho mọi lỗi, đổi một field là app cũ crash](sources/docs/04-api/23-thiet-ke-rest-api-don-hang.md) | Đặt tên resource, status code, versioning, phân trang |
+| ✅ 24 | [Một đối tác gọi API 3.000 lần mỗi giây, cả hệ thống chậm theo](sources/docs/04-api/24-rate-limit-doi-tac-goi-don-dap.md) | Rate limiting: token bucket, Redis, Bucket4j |
+| ✅ 25 | [Một API bên ngoài bị treo, cả hệ thống sập theo](sources/docs/04-api/25-service-ngoai-treo-keo-sap-he-thong.md) | Timeout, retry, circuit breaker (Resilience4j) |
 
 ### Phần 5: System design cho Mid-level
 
