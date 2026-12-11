@@ -20,8 +20,8 @@ Danh sách bài xem ở [overview.md](overview.md). File này chỉ quản lý *
 | 4 | 21, 50, 51, 63 | Migration, viết SQL trực tiếp (2 bài), HikariCP cạn kết nối | Database (2): viết SQL tại chỗ và lỗi kết nối hay gặp ở production | ✔️ Đã duyệt |
 | 5 | 52, 53, 54, 55 | Strategy thay `if-else`, interface vs abstract class, SOLID, pattern trong Spring | Thiết kế code: gần như buổi phỏng vấn nào cũng hỏi | ✔️ Đã duyệt |
 | 6 | 37, 38, 39, 40 | Job chạy trùng, Kafka trùng message, retry webhook, dữ liệu lệch giữa 2 service | Thực tế: độ tin cậy hệ thống phân tán | ✔️ Đã duyệt |
-| 7 | 22, 23, 24, 25 | Idempotency, thiết kế REST, rate limit, circuit breaker | API, nối tiếp đợt 6 | ✅ Đã viết, chờ review |
-| 8 | 13, 14, 15, 16 | JWT + Security, Filter/Interceptor/AOP, xử lý lỗi, auto-config | Hoàn thành phần Spring | ⬜ |
+| 7 | 22, 23, 24, 25 | Idempotency, thiết kế REST, rate limit, circuit breaker | API, nối tiếp đợt 6 | ✔️ Đã duyệt |
+| 8 | 13, 14, 15, 16 | JWT + Security, Filter/Interceptor/AOP, xử lý lỗi, auto-config | Hoàn thành phần Spring | ✅ Đã viết, chờ review |
 | 9 | 56, 57, 58 | SQL injection/XSS/CSRF, IDOR, lộ secret | Bảo mật, nối tiếp Spring Security ở đợt 8 | ⬜ |
 | 10 | 59, 60, 61, 62 | Viết test, Testcontainers, Dockerfile, graceful shutdown | Testing và deploy | ⬜ |
 | 11 | 41, 42, 43, 44, 45 | Cache lệch, dashboard chậm, full-text search, upload file lớn, gửi email hàng loạt | Thực tế: hiệu năng và dữ liệu lớn | ⬜ |

@@ -47,10 +47,10 @@ Mỗi bài dài khoảng 5–10 phút đọc.
 | ✅ 10 | [Tắt Open Session in View xong, API văng `LazyInitializationException`](sources/docs/02-spring-boot/10-lazy-initialization-exception.md) | Lazy loading, Open Session in View, DTO projection |
 | ✅ 11 | [User A nhìn thấy dữ liệu của user B](sources/docs/02-spring-boot/11-user-a-thay-du-lieu-user-b.md) | Bean singleton giữ state, bean scope, thread-safety |
 | ✅ 12 | [Nâng cấp Spring Boot xong, app không khởi động được vì circular dependency](sources/docs/02-spring-boot/12-circular-dependency.md) | Constructor injection, IoC/DI, cách tách service |
-| 13 | Làm đăng nhập JWT + refresh token từ đầu | Spring Security filter chain, stateless auth |
-| 14 | Log mọi request mà không sửa từng controller | Filter, Interceptor, AOP: khác nhau thế nào, khi nào dùng cái nào |
-| 15 | Mỗi API trả lỗi một kiểu, frontend phải xử lý riêng từng chỗ | `@RestControllerAdvice`, chuẩn hóa format lỗi |
-| 16 | Spring Boot "tự biết" cấu hình DataSource bằng cách nào? | Auto-configuration, `@Conditional`, tự viết một starter nhỏ |
+| ✅ 13 | [Đổi mật khẩu xong, kẻ gian vẫn dùng token cũ thêm 7 ngày](sources/docs/02-spring-boot/13-jwt-refresh-token.md) | Spring Security filter chain, stateless auth |
+| ✅ 14 | [Thêm interceptor để log request, mọi API POST báo thiếu request body](sources/docs/02-spring-boot/14-filter-interceptor-aop.md) | Filter, Interceptor, AOP: khác nhau thế nào, khi nào dùng cái nào |
+| ✅ 15 | [Mỗi API trả lỗi một kiểu, có chỗ còn lộ cả câu SQL ra ngoài](sources/docs/02-spring-boot/15-chuan-hoa-format-loi.md) | `@RestControllerAdvice`, chuẩn hóa format lỗi |
+| ✅ 16 | [Thêm một thư viện dùng chung, service không có database đòi cấu hình DataSource](sources/docs/02-spring-boot/16-auto-configuration.md) | Auto-configuration, `@Conditional`, tự viết một starter nhỏ |
 
 ### Phần 3: Database, chỗ dễ ghi điểm nhất
 
