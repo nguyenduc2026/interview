@@ -143,73 +143,12 @@ Phần này để trả lời câu *"Kể một vấn đề khó bạn từng gi
 
 ---
 
-## 3. Bài mẫu rút gọn để xem trước văn phong
+## 3. Bài mẫu
 
-### Bài 09: Trang danh sách đơn hàng chạy 301 câu query
+Văn phong và format chuẩn xem ở các bài đã viết:
 
-**Bối cảnh**
-
-Trang "Đơn hàng của tôi" hiển thị 100 đơn, mỗi đơn kèm tên khách hàng. Ở local chạy nhanh. Lên staging với dữ liệu thật thì API mất 3–4 giây. Bật log SQL lên thì thấy:
-
-```sql
-select * from orders limit 100;              -- 1 query
-select * from customers where id = ?;        -- lặp lại 100 lần
-select * from order_items where order_id = ?; -- lặp lại 100 lần
-```
-
-Tổng cộng 1 + 100 + 100 = **201 query** cho một lần gọi API. Nếu có thêm một quan hệ nữa thì lên 301.
-
-**Vì sao xảy ra**
-
-```java
-@Entity
-public class Order {
-    @ManyToOne(fetch = FetchType.LAZY)
-    private Customer customer;
-
-    @OneToMany(mappedBy = "order")
-    private List<OrderItem> items;
-}
-```
-
-`LAZY` có nghĩa là Hibernate chưa load `customer` ngay, chỉ load khi code gọi `order.getCustomer()`. Lúc map sang DTO, ta lặp qua 100 đơn và gọi getter, nên mỗi đơn sinh thêm 1 query. Đó chính là **N+1**.
-
-**Cách sửa**
-
-```java
-// Trước
-List<Order> findByUserId(Long userId);
-
-// Sau: lấy hết bằng 1 query JOIN
-@Query("""
-    select distinct o from Order o
-    join fetch o.customer
-    left join fetch o.items
-    where o.user.id = :userId
-""")
-List<Order> findWithDetailsByUserId(Long userId);
-```
-
-Kết quả: từ 201 query xuống còn **1 query**, thời gian phản hồi từ khoảng 3,5 giây xuống khoảng 120ms.
-
-> Cẩn thận: `JOIN FETCH` một collection mà kết hợp với phân trang thì Hibernate sẽ phân trang **trên RAM** (log có cảnh báo `HHH90003004`). Gặp trường hợp này thì dùng `@BatchSize` hoặc query 2 bước: lấy ID trước, rồi fetch chi tiết.
-
-**Trả lời phỏng vấn**
-
-> "N+1 là khi lấy N bản ghi bằng 1 query, rồi mỗi bản ghi lại sinh thêm 1 query để load quan hệ lazy. Em phát hiện bằng cách bật log SQL hoặc dùng Hibernate statistics. Cách xử lý tùy trường hợp: `JOIN FETCH` hoặc `@EntityGraph` nếu không phân trang, `@BatchSize` hoặc query 2 bước nếu có phân trang, và projection thẳng ra DTO nếu chỉ cần đọc dữ liệu."
-
-**Câu hỏi đào sâu**
-
-- *"Sao không để mọi quan hệ là `EAGER` cho xong?"* → EAGER áp dụng ở mọi chỗ dùng entity đó, kể cả chỗ không cần, và vẫn có thể sinh N+1 khi query bằng JPQL.
-- *"Fetch 2 collection cùng lúc thì sao?"* → Sẽ gặp `MultipleBagFetchException`. Cách xử lý: đổi sang `Set`, hoặc chia thành nhiều query.
-
-**Ghi nhớ nhanh**
-
-- N+1 = 1 query lấy danh sách + N query load quan hệ lazy
-- Cách phát hiện: log SQL, Hibernate statistics
-- Không phân trang: `JOIN FETCH` / `@EntityGraph`
-- Có phân trang: `@BatchSize` hoặc query 2 bước
-- Chỉ đọc dữ liệu: projection ra DTO
+- [Bài 08: Có `@Transactional` mà lỗi vẫn không rollback](sources/docs/02-spring-boot/08-transactional-khong-rollback.md): bài thường
+- [Bài 34: Transaction xuyên 2 service](sources/docs/07-real-world/34-transaction-giua-2-service.md): bài Phần 7, có bảng so sánh các cách làm và câu chuyện STAR
 
 ---
 
@@ -255,7 +194,7 @@ Xem trên máy: `cd sources` → `.venv\Scripts\mkdocs serve` → mở http://12
 
 ## Cần bạn chốt trước khi viết
 
-- [ ] Danh sách bài: thêm, bớt hay đổi thứ tự bài nào?
-- [ ] Độ dài bài mẫu ở trên đã vừa chưa, hay cần ngắn hơn / chi tiết hơn?
+- [x] Danh sách bài: thêm Phần 8, Phần 9, 2 bài SQL, tách DSA thành series riêng (đã chốt)
+- [x] Độ dài: giữ độ sâu khoảng 10–12 phút đọc mỗi bài (đã chốt)
 - [x] Code mẫu dùng **Java 21 + Spring Boot 3** (đã chốt)
 - [ ] Có cần thêm bản tiếng Anh cho phần "Trả lời phỏng vấn" không?

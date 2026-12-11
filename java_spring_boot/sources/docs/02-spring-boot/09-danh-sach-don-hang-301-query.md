@@ -476,7 +476,7 @@ class AdminOrderServiceTest {
 
 **"Sao không để mọi quan hệ là `EAGER` cho xong?"**
 
-> Có 2 lý do. Thứ nhất, `EAGER` không chữa được N+1: khi query bằng JPQL hoặc method sinh từ tên, Hibernate vẫn load quan hệ `EAGER` bằng từng query riêng ngay sau query chính. Thứ hai, `EAGER` gắn cứng vào entity, nên mọi chỗ dùng `Order` đều phải trả giá, kể cả API chỉ cần mã đơn. Mà đã là `EAGER` thì không có cách nào "tắt" nó cho riêng một query. Ngược lại, `LAZY` thì luôn "bật" được bằng `JOIN FETCH` hoặc `@EntityGraph`.
+> Có 2 lý do. Thứ nhất, `EAGER` không chữa được N+1: khi query bằng JPQL hoặc method sinh từ tên, Hibernate vẫn load quan hệ `EAGER` bằng từng query riêng ngay sau query chính. Thứ hai, `EAGER` gắn cứng vào entity, nên mọi chỗ dùng `Order` đều phải trả giá, kể cả API chỉ cần mã đơn. Mà đã là `EAGER` thì gần như không "tắt" được cho riêng một query: JPA có fetch graph (`jakarta.persistence.fetchgraph`) về lý thuyết làm được việc này, nhưng Hibernate không áp dụng nó đầy đủ để biến `EAGER` thành `LAZY`. Ngược lại, `LAZY` thì luôn "bật" được bằng `JOIN FETCH` hoặc `@EntityGraph`.
 
 **"Cần fetch 2 collection cùng lúc, ví dụ `items` và `payments`, thì sao?"**
 
@@ -492,7 +492,7 @@ class AdminOrderServiceTest {
 
 **"`default_batch_fetch_size` nên đặt bao nhiêu? Đặt 1000 cho chắc được không?"**
 
-> Thường đặt trong khoảng 50–100, bằng hoặc lớn hơn page size hay dùng một chút. Đặt quá lớn thì câu `IN` dài, mỗi kích thước khác nhau sinh ra một câu SQL khác nhau, làm tốn cache của statement và query plan. Có những DB còn giới hạn số tham số trong một câu (Oracle tối đa 1000 phần tử trong `IN`). Với 100 đơn mỗi trang, batch 100 là đủ để mỗi quan hệ chỉ còn 1 query.
+> Thường đặt trong khoảng 50–100, bằng hoặc lớn hơn page size hay dùng một chút. Đặt quá lớn thì mỗi query batch phải chuyển nhiều ID hơn, trong khi phần lớn màn hình không cần nhiều đến vậy. Trên DB không hỗ trợ tham số mảng, Hibernate sinh câu `IN (?, ?, ...)`. Lúc đó mỗi độ dài danh sách khác nhau là một câu SQL khác nhau, làm tốn cache của statement và query plan, và có DB còn giới hạn số phần tử trong `IN` (Oracle tối đa 1000). Với PostgreSQL, Hibernate 6 dùng `= any(?)` với một tham số mảng nên chỉ có một câu SQL, không bị vấn đề này. Với 100 đơn mỗi trang, batch 100 là đủ để mỗi quan hệ chỉ còn 1 query.
 
 ---
 
